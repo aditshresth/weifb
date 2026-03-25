@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3 — Social, Cultural & Religious Context · Exam Q&A</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d0d; --surface: #141414; --card: #1a1a1a; --border: #2a2a2a;
+    --accent: #c9a84c; --text: #e8e0d0; --muted: #888;
+    --short-tag: #2a4a3a; --short-text: #6fcf97;
+    --long-tag: #3a2a1a; --long-text: #f2994a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; min-height: 100vh; }
+  header { padding: 4rem 2rem 3rem; text-align: center; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%); pointer-events: none; }
+  .course-tag { display: inline-block; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(201,168,76,0.3); padding: 0.3rem 0.9rem; border-radius: 2px; margin-bottom: 1.5rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.15; color: #fff; margin-bottom: 0.5rem; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .subtitle { color: var(--muted); font-size: 0.9rem; letter-spacing: 0.05em; margin-top: 0.8rem; }
+  .filter-bar { display: flex; justify-content: center; gap: 0.75rem; padding: 2rem 1rem 1rem; flex-wrap: wrap; }
+  .filter-btn { padding: 0.45rem 1.2rem; border: 1px solid var(--border); background: transparent; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; cursor: pointer; border-radius: 2px; transition: all 0.2s; text-transform: uppercase; }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(201,168,76,0.06); }
+  main { max-width: 860px; margin: 0 auto; padding: 1rem 1.5rem 5rem; }
+  .section-header { display: flex; align-items: center; gap: 1rem; margin: 3rem 0 1.5rem; }
+  .section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 400; color: #fff; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-count { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+  .qa-card { background: var(--card); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 1px; transition: border-color 0.2s; overflow: hidden; }
+  .qa-card:hover { border-color: #3a3a3a; }
+  .qa-header { display: flex; align-items: flex-start; padding: 1.25rem 1.5rem; cursor: pointer; user-select: none; gap: 1rem; }
+  .q-type { flex-shrink: 0; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 2px; margin-top: 0.2rem; }
+  .q-type.short { background: var(--short-tag); color: var(--short-text); }
+  .q-type.long { background: var(--long-tag); color: var(--long-text); }
+  .q-num { flex-shrink: 0; font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem; min-width: 1.5rem; }
+  .q-text { flex: 1; font-size: 0.95rem; color: var(--text); font-weight: 400; line-height: 1.5; }
+  .toggle-icon { flex-shrink: 0; width: 20px; height: 20px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.75rem; margin-top: 0.1rem; transition: all 0.25s; }
+  .qa-card.open .toggle-icon { background: var(--accent); border-color: var(--accent); color: #000; transform: rotate(45deg); }
+  .qa-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .qa-card.open .qa-answer { max-height: 2000px; }
+  .answer-inner { border-top: 1px solid var(--border); padding: 1.5rem 1.5rem 1.5rem 4.5rem; }
+  .answer-inner p { font-size: 0.9rem; color: #bbb; margin-bottom: 0.8rem; line-height: 1.8; }
+  .answer-inner p:last-child { margin-bottom: 0; }
+  .answer-inner strong { color: var(--accent); font-weight: 500; }
+  .answer-inner em { color: #ddd; font-style: italic; }
+  .answer-inner ul { list-style: none; margin: 0.5rem 0 0.8rem; padding: 0; }
+  .answer-inner ul li { font-size: 0.88rem; color: #bbb; padding: 0.25rem 0 0.25rem 1.2rem; position: relative; line-height: 1.7; }
+  .answer-inner ul li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+  .quote-block { border-left: 2px solid var(--accent); padding: 0.6rem 1rem; margin: 0.8rem 0; background: rgba(201,168,76,0.04); border-radius: 0 2px 2px 0; }
+  .quote-block p { font-family: 'Playfair Display', serif; font-style: italic; color: #ccc !important; font-size: 0.88rem !important; }
+  .quote-block .attr { font-family: 'DM Sans', sans-serif; font-style: normal; font-size: 0.75rem !important; color: var(--accent) !important; margin-top: 0.3rem; margin-bottom: 0 !important; }
+  footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.05em; border-top: 1px solid var(--border); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="course-tag">Pulchowk Campus · Dept. of Architecture · EN 102</div>
+  <h1>Social, Cultural &amp; <em>Religious Context</em></h1>
+  <p class="subtitle">Unit 3 — Exam Preparation · Questions & Answers</p>
+</header>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filter('all',this)">All Questions</button>
+  <button class="filter-btn" onclick="filter('short',this)">Short Answer</button>
+  <button class="filter-btn" onclick="filter('long',this)">Long Answer</button>
+</div>
+
+<main>
+
+  <!-- SHORT QUESTIONS -->
+  <div class="section-header" id="short-section">
+    <h2>Short Answer Questions</h2>
+    <div class="section-line"></div>
+    <span class="section-count">10 Questions · 2–4 marks each</span>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">01</span><span class="q-type short">Short</span>
+      <span class="q-text">What is the purpose of architecture according to Unit 3? What does "milieu" mean in this context?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>The purpose of architecture, as stated in Unit 3, is to <strong>give order to our environments</strong>. More precisely, architecture <strong>controls and regulates the relationship between man and his environment</strong>.</p>
+      <p>Architecture participates in creating a <strong>milieu</strong> — a French term meaning a <em>meaningful frame for the activities of man</em>. It is not merely a backdrop but an active participant in shaping how human life unfolds.</p>
+      <p>Architecture contributes to milieu in three ways:</p>
+      <ul>
+        <li><strong>Physical frame</strong>: The practical, tangible shelter and functional environment.</li>
+        <li><strong>Psychological background</strong>: The social or human dimension — how a space makes people feel and behave.</li>
+        <li><strong>Symbolic expression</strong>: Expressing that what takes place is of importance to the community — the cultural dimension.</li>
+      </ul>
+      <p>Sir Banister Fletcher captured this idea eloquently: <em>a glance along the perspective of past ages reveals architecture as a lithic history of social conditions, progress and religion and of events which are landmarks in the history of mankind.</em></p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">02</span><span class="q-type short">Short</span>
+      <span class="q-text">Define "social context" in architecture. Give two examples of how buildings express social context.</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p><strong>Social context</strong> refers to the institutional or general linkage and relationship between humans and groups or sections of human beings. It encompasses the means of relationships such as <strong>family, caste, status groups, and economic stratification</strong>.</p>
+      <p>In architecture, social context means that the social purpose of a building is an <strong>expression of a status, a role, a group, a collectivity, or an institution</strong>. A collection of buildings can represent a social system as a whole.</p>
+      <p>Two examples:</p>
+      <ul>
+        <li><strong>Status expression</strong>: The larger scale of a palace relative to a king, or a chief's hut being larger than other huts in a tribe — the building's scale directly communicates social rank.</li>
+        <li><strong>Collectivity expression</strong>: Convents and monasteries within enclosed walls are not outcomes of physical protection but rather <em>isolated systems expressing collectivity</em> — an architectural embodiment of withdrawal from the world as a shared spiritual commitment.</li>
+      </ul>
+      <p>In democratic societies, status becomes less relevant but the expression of different roles and institutions remains — the difference between a lawyer's office and an operating theatre, for instance, is legible through architectural form even without a sign.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">03</span><span class="q-type short">Short</span>
+      <span class="q-text">Define "cultural context" in architecture. How does it differ from social context?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p><strong>Cultural context</strong> encompasses the set of <strong>intellectual (non-material) and physical (material) accretions of the past</strong> that have the potential to condition our behavior and nature. Cultural objects include common values, scientific constructs, philosophical ideas, moral codes, and cultural heritage. The commonly felt ordered totality of the environment may be called culture.</p>
+      <p>The key distinction from social context:</p>
+      <ul>
+        <li><strong>Social context</strong> concerns relationships between people — family, caste, class, institutions, roles.</li>
+        <li><strong>Cultural context</strong> concerns accumulated knowledge, values, and heritage — the intellectual and material legacy that shapes how people see the world and what they build.</li>
+      </ul>
+      <p>In architecture, cultural context means that <strong>earlier cultural accretions form a backdrop for new creations</strong>. For example, the cultural accretions from the Gangatic plains influenced the beginnings of Nepalese architecture in the Lichchhavi period — manifesting in Avaran temples, pit conduit water spouts (dhungedhara), and hiti. These Lichchhavi-period accretions then shaped Malla-period architecture in turn. Architecture itself is always a cultural object.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">04</span><span class="q-type short">Short</span>
+      <span class="q-text">What is "religious context" in architecture? Give two architectural manifestations of religious context.</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p><strong>Religious context</strong> refers to matters related to <strong>gods, priests, rites, rituals, religious controls or dictates, faiths, and fear</strong>. Religion was one of the earliest and most powerful forces shaping built form — as societies living in fear of nature developed worship of sun and earth into complex religious beliefs, architecture became the primary medium for expressing and housing those beliefs.</p>
+      <p>Two architectural manifestations:</p>
+      <ul>
+        <li><strong>The Afterlife — Tombs</strong>: Egyptian pyramids are the supreme example. The entire monumental effort of pyramid construction was directed at providing the Pharaoh a passage to the afterlife — a staircase to heaven as the son of Re. The interior chambers were tombs inscribed with sacred texts. Architecture in service of religious belief about death and resurrection.</li>
+        <li><strong>Vaastupurusha Mandala</strong>: The Hindu cosmological diagram used in temple and town planning in Nepal. The Avarana Temple at Rajrajeshwori Ghat, Pashupati (ca. 6th century) used the Manduka Vaastu-Purusha-Mandala — encoding the cosmos, its gods, the five elements, and the human body (body, mind, spirit) into the spatial plan of the building itself.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">05</span><span class="q-type short">Short</span>
+      <span class="q-text">What are the four aspects of environmental control that architecture provides?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>Architecture controls environment in order to make interactions and collaborations possible. This control operates through four aspects:</p>
+      <ul>
+        <li><strong>Physical Control</strong>: Creation of artificial climate — protecting man against rain, wind, heat, cold, water, moisture, noise, insects, and wild animals. This is the most basic level of architectural control.</li>
+        <li><strong>Functional Frame</strong>: Participation of buildings in human activities — providing the appropriate spaces and arrangements for specific functions (hospital, school, market, temple).</li>
+        <li><strong>Social Milieu</strong>: Actions are socially determined, and physical objects provide social meanings. Architecture shapes how people interact — whether they gather or separate, cooperate or compete, feel included or excluded.</li>
+        <li><strong>Symbol Milieu</strong>: Architecture represents philosophical, religious, or cosmological conceptions. Social aspect plus cultural symbolization creates the symbol milieu — the building as a carrier of meaning beyond its function.</li>
+      </ul>
+      <p>A house can be read through all four levels: physically as shelter, socially as a division of spaces encoding hierarchy and cooperation, and culturally as an expression of identity (vernacular, modern, or sustainable).</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">06</span><span class="q-type short">Short</span>
+      <span class="q-text">How did the architectural use of the pediment change from ancient times to the 19th century? What does this illustrate about social context?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>The <strong>pediment</strong> — the triangular gable end of a classical building — is an excellent case study in how architectural motifs carry and lose social meaning over time.</p>
+      <ul>
+        <li><strong>In historical (classical) times</strong>: The pediment was strictly associated with <em>temple and religious architecture</em>. It designated a building of the highest social and sacred importance — its presence communicated that this was a place of divine significance. The institution's importance was directly expressed through this architectural motive.</li>
+        <li><strong>From the 19th century onwards</strong>: The pediment was <em>devalued</em> — used on any type of building regardless of function, from banks to universities to government offices (the White House, Senate House Cambridge). It became a symbolic link — a reference to authority and permanence — rather than an exclusive marker of religious sanctity.</li>
+      </ul>
+      <p>This illustrates a fundamental point about social context in architecture: <strong>architectural motifs are not inherently meaningful — they carry meanings assigned by society at a particular time</strong>. As society changes, the symbolic power of forms can be diluted, transferred, or repurposed. The pediment's journey from sacred marker to general symbol of institutional authority reflects the broader secularization of Western society.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">07</span><span class="q-type short">Short</span>
+      <span class="q-text">What was the symbolic program of the Early Christian Basilica? How did it differ from the Gothic Cathedral?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>Both the Early Christian Basilica and the Gothic Cathedral used architecture to express Christian theology, but through radically different symbolic frameworks.</p>
+      <p><strong>Early Christian Basilica</strong>: Represented the <em>heavenly Jerusalem</em> in the form of a city of antiquity — an <strong>urban character</strong> was the point of departure. Its elements mapped onto civic Roman forms:</p>
+      <ul>
+        <li>Façade = the city gate</li>
+        <li>Nave and transept = main streets</li>
+        <li>Apse with the throne of Christ = imperial aula (royal hall)</li>
+      </ul>
+      <p>Alberti's S. Andrea in Mantua expressed the role of the church as <em>Porta Coeli</em> (Gateway to Heaven) through a triumphal arch façade — again borrowing from Roman civic vocabulary.</p>
+      <p><strong>Gothic Cathedral</strong>: Symbolism reached its climax, now stressing the <strong>heavenly aspects</strong> rather than the urban character. The Gothic Cathedral departed from earthly imagery entirely:</p>
+      <ul>
+        <li>Large sun windows over the entrance — dark from outside, radiated with light upon entry.</li>
+        <li>A large baldachin (canopy over the altar) symbolizing heaven.</li>
+        <li>Glittering stained glass — described as a <em>luminous wall of precious stone</em>, corresponding to descriptions of heaven in contemporary literature.</li>
+      </ul>
+      <p>The shift: from architecture that depicted the heavenly city in earthly urban terms, to architecture that attempted to physically recreate the light, mystery, and transcendence of heaven itself.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">08</span><span class="q-type short">Short</span>
+      <span class="q-text">What was the significance of Brunelleschi's Dome of S. Lorenzo, Florence in terms of cultural context?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>The <strong>Dome of S. Lorenzo, Florence (1420–36)</strong> by Filippo Brunelleschi is the first Renaissance church and represents a landmark example of <strong>departure from earlier cultural context to create a new one</strong>.</p>
+      <p>Brunelleschi broke with the dominant <strong>Gothic style</strong> of contemporary religious architecture, rejecting its pointed arches, ribbed vaults, and vertical emphasis. Instead, he returned to classical Roman precedents — the rounded dome, harmonious proportions, and rational geometric clarity.</p>
+      <p>The cultural significance is precise: the dome <em>symbolized a new cultural object without creating a new social milieu</em>. This distinction is important:</p>
+      <ul>
+        <li>The <strong>cultural object</strong> changed — the Renaissance replaced the Gothic as the dominant intellectual and aesthetic framework, asserting humanism, classical reason, and a new relationship between man and the cosmos.</li>
+        <li>But the <strong>social milieu</strong> did not change — the building was still a church, still serving the same religious community, still performing the same liturgical functions.</li>
+      </ul>
+      <p>This demonstrates that cultural innovation in architecture can precede or outpace social transformation — a building can herald a new worldview while serving familiar social functions.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">09</span><span class="q-type short">Short</span>
+      <span class="q-text">What are the three evolutionary stages of society described in the "Milieu — A Synthesis" section? How does each relate to architecture?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>Every society appears to have progressed through three similar stages, each producing a distinct relationship between belief and built form:</p>
+      <ul>
+        <li><strong>Stage 1 — Society living in fear of nature (Primitive)</strong>: Worship of sun and earth as early religious practices, developing religious beliefs, faiths, and rituals to ward off evil and natural hardship. Architecture here is protective and ritual — caves, sanctuaries, megalithic monuments. The built environment is both physical shelter and spiritual appeasement.</li>
+        <li><strong>Stage 2 — Society propped up by religious beliefs</strong>: Reality understood as an ordered cosmos. Hindus developed complex explanatory theories on the universe, nature, and natural processes — presenting an order of the cosmos. Similar cosmological frameworks arose across cultures. Architecture here is a cosmological diagram — temples, stupas, and cathedrals encode the structure of the universe in built form. The Vaastupurusha Mandala is the clearest example.</li>
+        <li><strong>Stage 3 — Society based on practical functionalism and material order / scientific principles</strong>: Scientific studies, experimentation, and industrialization led to the dismantling of the religious framework of explanation, replacing faith in divine order with faith in material order. Architecture here becomes functional, rational, and technologically driven — but the notes warn that <em>architecture without social and cultural objects is possible only in periods of transition</em>. Pure functionalism alone cannot fully master the social and symbolic demands of all building types.</li>
+      </ul>
+      <p>Architecture is ultimately a reflection of the social, cultural, and religious context of its time — conformity to context is generally expected, but departure for development is always available.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="short">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">10</span><span class="q-type short">Short</span>
+      <span class="q-text">What are the spatial levels of the Char Narayan temple, Patan? What do they represent?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>The <strong>Char Narayan Temple in Patan</strong> is a Nepalese pagoda-style temple whose tiered vertical organization reflects a <strong>cosmological hierarchy</strong> encoded in the Vaastushastra tradition. The three spatial levels are:</p>
+      <ul>
+        <li><strong>Vasumahatala</strong> — the Ground level. The earthly realm, the base connecting the temple to the material world.</li>
+        <li><strong>Srimahatala / Chitrasala</strong> — the Middle level. An intermediate realm between the earthly and the divine, richly ornamented.</li>
+        <li><strong>Laghumahatala / High Heaven (Chandrasala)</strong> — the Upper level, representing the celestial realm, the abode of the deity.</li>
+      </ul>
+      <p>This vertical tripartite organization — earth, middle realm, heaven — is a spatial embodiment of the Hindu cosmological worldview. The worshipper moves vertically through the cosmos as they ascend the temple. The architecture is not merely a shelter for ritual; it <strong>is</strong> the ritual, encoding the journey from the earthly to the divine in built form.</p>
+      <p>This is a clear example of religious context shaping every dimension of architectural form — plan, section, and elevation all derive from cosmological principles rather than purely structural or functional requirements.</p>
+    </div></div>
+  </div>
+
+  <!-- LONG QUESTIONS -->
+  <div class="section-header" id="long-section">
+    <h2>Long Answer Questions</h2>
+    <div class="section-line"></div>
+    <span class="section-count">6 Questions · 8–10 marks each</span>
+  </div>
+
+  <div class="qa-card" data-type="long">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">01</span><span class="q-type long">Long</span>
+      <span class="q-text">Discuss the three dimensions of architectural participation in human activities — physical frame, social milieu, and symbol milieu — with examples.</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>Architecture is not a passive container for human life. It actively participates in shaping, enabling, and expressing the full range of human activities through three interdependent dimensions.</p>
+
+      <p><strong>1. Physical Frame — The Practical Dimension</strong></p>
+      <p>At the most basic level, architecture <strong>controls environment to protect man</strong> — against rain, wind, heat, cold, water, moisture, noise, insects, and wild animals. This is the physical control dimension: the creation of an artificial climate that makes human habitation possible in otherwise hostile conditions.</p>
+      <p>But the physical frame extends beyond mere shelter to the <strong>functional organization of activities</strong>. The hospital's operating theatre, the school's classroom, the market's stalls — each is a physical frame calibrated to enable specific human actions. The dimensions, adjacencies, circulation, and material of spaces all shape what is physically possible to do within them.</p>
+      <p>Example: The Nepalese pagoda temple's stepped platform (jagati) provides a physical frame for circumambulation, offerings, and public gathering — each spatial element enabling a specific ritual action.</p>
+
+      <p><strong>2. Social Milieu — The Human Dimension</strong></p>
+      <p>Actions are socially determined — and physical objects provide social meanings. The same material space can carry very different social meanings depending on context. Architecture creates a <strong>social milieu</strong> by organizing relationships between people: who enters where, who sits where, who faces whom, who is separated from whom.</p>
+      <p>Buildings both divide and bring humans together. A milieu is characterized by its possibilities for social life, defined relative to particular activities, differing with types of interactions. The lawyer's office and the operating theatre have different physical layouts because they are designed to enable different social relationships — one demands confidentiality and dialogue, the other demands sterility, hierarchy, and precision teamwork.</p>
+      <p>Example: The Roman Colosseum's tiered seating is a perfectly legible social milieu — the arrangement of Senators, Equestrians, intermediate categories, and Plebians in ascending tiers made the social hierarchy of Rome physically visible and spatially enforced at every event.</p>
+      <p>Example: The Kathmandu Valley's chowks and public squares (Palace Square, Market Square, Neighborhood Square) created different social milieus for different kinds of interaction — royal ceremony, commerce, and neighborhood life were each assigned their own spatial setting.</p>
+
+      <p><strong>3. Symbol Milieu — The Cultural Dimension</strong></p>
+      <p>At the highest level, architecture represents philosophical, religious, or cosmological conceptions. The combination of social aspect and cultural symbolization creates the <strong>symbol milieu</strong> — the building as a carrier of meaning that transcends its physical and functional dimensions.</p>
+      <p>The symbol milieu answers the question Kostof asks: what is a building beyond shelter? It is the dimension where a building expresses <em>what takes place within it is of importance to the community</em>.</p>
+      <p>Example: The Early Christian Basilica created a symbol milieu by mapping the heavenly Jerusalem onto urban Roman form — façade as city gate, nave as main street, apse as imperial throne room. Anyone entering understood they were entering a cosmic city, not merely a building.</p>
+      <p>Example: The Vaastupurusha Mandala embedded in Nepalese temples creates a symbol milieu by encoding the entire Hindu cosmos — 45 gods occupying specified cells, the five elements, 28 constellations, and the unbuilt Brahmastha at the center — into every spatial decision. The temple is simultaneously a building and a cosmological map.</p>
+
+      <p><strong>Synthesis</strong></p>
+      <p>These three dimensions are inseparable. A house is physically shelter, socially a division of spaces encoding hierarchy and cooperation, and culturally an expression of identity. Architecture that addresses only the physical frame — as early functionalism attempted — <em>is possible only in a period of transition</em> and cannot fully master buildings like the church, which demand all three dimensions simultaneously. The theoretical necessity of recognizing the role of social objects in architectural totality means that the architect must always design across all three levels of participation.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="long">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">02</span><span class="q-type long">Long</span>
+      <span class="q-text">Explain the Vaastupurusha Mandala in detail. How is it applied in Nepalese temple architecture?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>The <strong>Vaastupurusha Mandala</strong> is the foundational cosmological diagram of the Vaastushastra (Hindu/Buddhist sacred architecture) tradition. It is a <strong>geometric grid representing earth, space, and time in three concentric squares</strong>, within which a group of 45 gods occupy specified sub-squares (padas). It serves simultaneously as a cosmic map, a planning tool, and a philosophical statement about the relationship between the built and the sacred.</p>
+
+      <p><strong>Structure of the Mandala</strong></p>
+      <p>The Vaastupurusha Mandala is organized in three concentric zones, each encoding a different dimension of existence:</p>
+      <ul>
+        <li><strong>Outer Square (32 padas)</strong>: Shows the location, direction, and extent of the <em>28 constellations (Nakshatra)</em> — the periphery of the ortho-centric Hindu universe — plus the 4 cardinal directions (Surya/Sun, Soma/Moon, Yama/South, Varuna/West). This zone <em>responds to psychological parameters in design and relates to happiness (mental peace)</em>.</li>
+        <li><strong>Middle Ring</strong>: Contains the 12 Adityas (solar deities), representing 12 points in time. This zone <em>responds to spiritual parameters in design and relates to joy (spiritual attainment)</em>.</li>
+        <li><strong>Central Group of Squares</strong>: Represents the five elements — Earth at the center (Brahmastha), with Water (N-E), Air (N-W), Fire (S-E), and Sky (S-W) in the four corners. This zone <em>responds to physical parameters in design and relates to health and pleasure (bodily satiation and elation of sense)</em>.</li>
+      </ul>
+
+      <p><strong>The Brahmastha</strong></p>
+      <p>The absolute center of the Vaastupurusha Mandala is the <strong>Brahmastha</strong> — the <em>absolute, unbuilt space</em>. It represents the wholeness of nature and the ultimate center of peace and silence. In a temple plan derived from the mandala, this central space is typically left open, unbuilt, or occupied by the sanctum sanctorum (garbhagriha) — the most sacred inner chamber. The unbuilt center is a profoundly spatial idea: the most important point in the plan is defined by absence, not presence.</p>
+
+      <p><strong>Body, Mind, Spirit</strong></p>
+      <p>The mandala simultaneously addresses the three dimensions of human experience:</p>
+      <ul>
+        <li>The physical parameters (central zone) → body → health and pleasure</li>
+        <li>The psychological parameters (outer zone) → mind → happiness and mental peace</li>
+        <li>The spiritual parameters (middle ring) → spirit → joy and spiritual attainment</li>
+      </ul>
+      <p>This tripartite framework means that a building designed using the mandala is not merely a functional structure — it is an instrument for the holistic wellbeing of its occupants and a physical representation of the cosmos.</p>
+
+      <p><strong>Application in Nepalese Architecture</strong></p>
+      <p>The mandala was applied directly in the planning of Nepalese temples from the Lichchhavi period onwards. The <strong>Avarana Temple, Rajrajeshwori Ghat, Pashupati (ca. 6th century)</strong> used the Manduka Vaastu-Purusha-Mandala — an early documented application in Nepal. The temple plan, orientation, placement of shrines, and even the town planning of Bhaktapur (Tripurasundari mandala of the Malla capital) derived their structure from the mandala.</p>
+      <p>The <strong>Char Narayan Temple, Patan</strong> demonstrates the mandala's influence on vertical organization — with its three tiers (Vasumahatala/earth, Srimahatala/middle, Laghumahatala/heaven) corresponding to the cosmic hierarchy embedded in the mandala's concentric structure. The Chowsatthi Mahadev temple plan at Pashupatinath further illustrates the labyrinthine spatial organization that emerges from mandala-based planning.</p>
+      <p>In sum, the Vaastupurusha Mandala is not merely a diagram — it is the DNA of Nepalese sacred architecture, encoding cosmology, ecology, psychology, and theology into every built decision from the city scale to the individual temple plan.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="long">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">03</span><span class="q-type long">Long</span>
+      <span class="q-text">How does architecture function as a "social act"? Discuss the role of social context in shaping architectural form, using examples from different periods and cultures.</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <div class="quote-block">
+        <p>'A glance along the perspective of past ages reveals architecture as a lithic history of social conditions, progress and religion and of events which are landmarks in the history of mankind…'</p>
+        <p class="attr">— Sir Banister Fletcher</p>
+      </div>
+
+      <p>Architecture is inseparable from the social conditions that produce it. Buildings are expensive activities that depend on wealth and power; they narrate the people and activities important to the ruling group in any society. This makes every significant building a social document as much as a physical object.</p>
+
+      <p><strong>Social Context as Status Expression</strong></p>
+      <p>The most direct form of social context in architecture is the expression of status. The larger scale of a palace relative to surrounding structures, the chief's hut set apart from ordinary dwellings — these are universally legible social signals. In Pharaoh's Egypt, the entire monumental building program served the Pharaoh: temples and tombs were built for his divine person, while the ordinary population was architecturally invisible. The pyramids are the most extreme example of architecture as pure status expression — built at the cost of immense collective labor for the benefit of a single individual believed to be divine.</p>
+
+      <p><strong>Social Context as Institutional Expression</strong></p>
+      <p>Beyond individual status, architecture expresses institutional roles. In historical times, the <strong>pediment</strong> in classical architecture designated a temple or religious institution — its triangular form was a marker of sacred significance. From the 19th century onwards, the pediment was devalued — applied to banks, universities, and government buildings — becoming a general symbol of institutional authority rather than sacred exclusivity. This illustrates how social change (secularization, the rise of civic institutions) transforms architectural meaning.</p>
+      <p>The <strong>tower</strong> similarly characterized churches and town halls until skyscrapers after the 19th century transferred its skyline-dominating role to commercial buildings. The form remained; its social meaning migrated from the sacred to the economic.</p>
+
+      <p><strong>Social Context as Collective Expression</strong></p>
+      <p>Convents and monasteries within enclosed walls represent a different social logic: not hierarchy but collectivity. The architectural enclosure is not for physical protection but for the <em>expression of an isolated, self-sufficient community</em> — a social system complete in itself, defined by shared spiritual commitment. The architecture enforces and expresses the boundaries of the collective.</p>
+
+      <p><strong>Democratic Expression: Greek Agora</strong></p>
+      <p>In democratic Athens, social context produced a radically different architectural program. The <strong>Agora</strong> — with its stoa, Bouleuterion (council hall), law courts, and market spaces — was the spatial expression of a society where people mattered. Public deliberation, music, sports, and religious observance all happened in one demarcated space. The architecture of democracy is plural and open, in contrast to the monumental singularity of royal architecture.</p>
+
+      <p><strong>Early Functionalism and Its Limits</strong></p>
+      <p>The 20th-century early functionalist movement attempted to strip architecture of its social and symbolic dimensions, recognizing only physical functions. Buildings like the AEG Turbine Factory and Fagus Shoe Factory expressed structural honesty and functional clarity — rejecting the historical vocabulary of colonnades, towers, and pediments. But as the notes observe, this approach was <em>unable to master buildings like the church</em> — spaces that require the social and symbolic dimensions functionalism rejected. Architecture without social and cultural objects is possible only in periods of transition. Theoretically, the role of the social object in architectural totality must be recognized.</p>
+
+      <p><strong>Conclusion</strong></p>
+      <p>Architecture functions as a social act because it is always produced by specific societies with specific power structures, values, and aspirations. Buildings divide and bring together human beings; they create milieus fitted for different public and private activities. Past cities and buildings responded to their social structures — and contemporary architecture must do the same, with societal purpose as a guiding objectivity. The social context is not a constraint on architectural creativity but its most essential source material.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="long">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">04</span><span class="q-type long">Long</span>
+      <span class="q-text">Discuss how religious context shaped the architecture of the Gothic Cathedral, the Egyptian Temple at Abu-Simbel, and the Nepalese Pagoda Temple. What common principles emerge?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>Religious context is perhaps the most powerful force in architectural history. Across cultures and centuries, the imperative to house, honor, and embody the divine has produced architecture of extraordinary ambition and sophistication. Three examples from different traditions illuminate both the diversity and the common principles of religious architecture.</p>
+
+      <p><strong>1. The Gothic Cathedral — Light as Transcendence</strong></p>
+      <p>The Gothic Cathedral represents the climax of Christian religious symbolism in built form. Where the Early Christian Basilica expressed the heavenly Jerusalem through urban metaphor (façade as city gate, nave as street), the Gothic Cathedral departed entirely from earthly imagery in its pursuit of the divine.</p>
+      <p>The key architectural devices:</p>
+      <ul>
+        <li><strong>Large sun windows over the entrance</strong>: Dark from outside but radiated with light upon entry — the experiential transition from the profane to the sacred was enacted through the threshold of light.</li>
+        <li><strong>Baldachin</strong>: A large canopy over the altar that symbolized heaven itself.</li>
+        <li><strong>Stained glass</strong>: Described as a <em>luminous wall of precious stone</em>, corresponding to literary descriptions of heaven. The colored light filtering through glass transformed the interior into an approximation of divine radiance.</li>
+      </ul>
+      <p>The structural innovations of the Gothic — pointed arch, ribbed vault, flying buttress — were all in service of this religious purpose: to make the walls as thin and as luminous as possible, dissolving the boundary between the interior and the heavenly light beyond.</p>
+
+      <p><strong>2. The Great Temple of Abu-Simbel, Egypt — Architecture as Divine Power</strong></p>
+      <p>The Great Temple of Abu-Simbel was carved directly into a rock cliff by Ramesses II — itself a statement of divine mastery over nature. Its layout progressed from the massive colossi of Ramesses II at the entrance, through a great colonnaded hall, a second colonnaded hall, to the innermost sanctuary — a journey from the public to the progressively more sacred.</p>
+      <p>The religious logic is one of <strong>progressive restriction and intensification</strong>: as the worshipper moves deeper into the temple, the space narrows, the ceiling lowers, and the sacred presence intensifies. Only the Pharaoh-priest could penetrate to the sanctuary. The architecture enforces theological hierarchy through spatial sequence.</p>
+      <p>The temple was also astronomically oriented so that twice a year, on specific dates, sunlight penetrated the entire length of the temple to illuminate the statues in the sanctuary — a direct architectural connection between the divine sun and the sacred interior.</p>
+
+      <p><strong>3. The Nepalese Pagoda Temple — Cosmos as Building</strong></p>
+      <p>The Nepalese pagoda temple (exemplified by Char Narayan, Patan) is perhaps the most complete example of religious cosmology encoded in architectural form. Its design derives from the <strong>Vaastupurusha Mandala</strong> — a diagram representing the cosmos in concentric squares, with 45 gods in specified positions, the five elements, 28 constellations, and the unbuilt Brahmastha at the center.</p>
+      <p>The vertical organization mirrors cosmic hierarchy:</p>
+      <ul>
+        <li>Vasumahatala (ground) = the earthly realm</li>
+        <li>Srimahatala/Chitrasala (middle) = the intermediate realm</li>
+        <li>Laghumahatala/Chandrasala (upper/heaven) = the divine realm</li>
+      </ul>
+      <p>The plan, section, elevation, materials, and even the proportioning systems of these temples are derived from sacred texts — architecture as an act of theological precision rather than individual artistic expression.</p>
+
+      <p><strong>Common Principles</strong></p>
+      <p>Across these three traditions, several principles emerge:</p>
+      <ul>
+        <li><strong>Spatial sequence as ritual journey</strong>: All three direct the worshipper through a progression of spaces that mirrors the movement from the profane to the sacred.</li>
+        <li><strong>Light as divine presence</strong>: Gothic stained glass, Abu-Simbel's solar alignment, and the open Brahmastha — all use light (or its deliberate absence and controlled appearance) to mark the sacred.</li>
+        <li><strong>Cosmology encoded in form</strong>: Each tradition uses architectural form to represent its understanding of the universe — Christian heaven, Egyptian divine kingship, Hindu cosmic order.</li>
+        <li><strong>Architecture as the afterlife container / cosmic center</strong>: Whether Egyptian tomb, Christian cathedral, or Hindu temple, the building is understood as more than functional space — it is a portal between the human and the divine.</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="long">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">05</span><span class="q-type long">Long</span>
+      <span class="q-text">What is "milieu" and how does it synthesize the social, cultural, and religious contexts of architecture? Trace the three stages of societal development and their architectural implications.</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>The concept of <strong>milieu</strong> is central to understanding how architecture relates to its broader human context. A milieu is a <em>meaningful frame for the activities of man</em> — not just a physical setting, but an environment charged with social, psychological, and symbolic significance. The architect produces solutions to problems coming from the environment, and that environment is defined by social, cultural, and religious factors alongside climatic, material, and technological ones.</p>
+
+      <p><strong>Architecture itself is a cultural object</strong> — every building is simultaneously a physical artifact, a social institution, and a cultural expression. Understanding milieu means understanding this triple identity.</p>
+
+      <p><strong>The Three Aspects of Milieu</strong></p>
+      <ul>
+        <li><strong>Physical Milieu</strong>: The built environment as protection and functional frame.</li>
+        <li><strong>Social Milieu</strong>: Actions are socially determined; physical objects provide social meanings. The building as a participant in social life.</li>
+        <li><strong>Symbol Milieu</strong>: Social aspect + cultural symbolization. The building as a carrier of philosophical, religious, and cosmological meaning.</li>
+      </ul>
+
+      <p><strong>Stage 1 — The Primitive Society: Fear of Nature</strong></p>
+      <p>The earliest societies lived in fear of natural forces they could not control or explain. Worship of the sun and earth emerged as early religious practices across the world, leading to the development of rituals to ward off evil and appease the natural forces causing hardship. Architecture in this stage was both <strong>protective</strong> (caves, huts, enclosures) and <strong>ritual</strong> (sacred sites, fire hearths, megalithic monuments). The milieu was one of survival and appeasement. Stonehenge, the cave paintings of Lascaux, and the dolmens of Carnac all belong to this stage — architecture as humanity's response to a world it feared but could not yet explain.</p>
+
+      <p><strong>Stage 2 — The Religious Society: Ordered Cosmos</strong></p>
+      <p>As societies developed more complex explanatory frameworks, reality came to be understood as an <strong>ordered cosmos</strong>. Hindus developed complex theories on the universe, nature, and natural processes. Similar cosmological frameworks emerged in Egyptian, Mesopotamian, Greek, and Christian traditions. Architecture became the primary medium for materializing these cosmic orders — the temple as mandala, the cathedral as heavenly Jerusalem, the pyramid as staircase to heaven. The milieu was one of cosmic meaning: every spatial decision in a building could encode a theological, astronomical, or philosophical statement. The Vaastupurusha Mandala represents this stage at its most systematic and refined.</p>
+
+      <p><strong>Stage 3 — The Scientific Society: Material Order</strong></p>
+      <p>Scientific studies, experimentation, and industrialization progressively dismantled the religious framework of explanation, replacing faith in divine order with faith in <strong>material order</strong>. Architecture responded with functionalism, rationalism, and technological expression — the AEG Turbine Factory, the Fagus Shoe Factory, and eventually the modernist curtain wall tower. The milieu became secular, functional, and market-driven.</p>
+      <p>However, the notes issue a critical warning: <em>architecture without social and cultural objects is possible only in periods of transition</em>. Early functionalism could not master buildings like the church because it rejected the symbolic and social dimensions that give such buildings their meaning. This suggests that Stage 3 is not a final destination but a point of tension — a period in which the social and cultural dimensions of architecture must be renegotiated rather than abandoned.</p>
+
+      <p><strong>Conformity and Departure</strong></p>
+      <p>Throughout all three stages, <strong>conformity to context</strong> is generally expected — buildings that depart too radically from the established cultural framework risk incomprehension or rejection. But <strong>departure for development</strong> is always available. Brunelleschi's Renaissance dome broke with Gothic style but remained within the religious social milieu. The scope for change has been increasing in recent decades as globalization, digital technology, and environmental crisis create conditions for new cultural and social objects in architecture.</p>
+
+      <p>Architecture is ultimately a reflection of social, cultural, and religious context — and the architect's task is to understand that context deeply enough to both honor and, when necessary, transcend it.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card" data-type="long">
+    <div class="qa-header" onclick="toggle(this)">
+      <span class="q-num">06</span><span class="q-type long">Long</span>
+      <span class="q-text">Discuss the cultural context of Nepalese architecture from the Lichchhavi period through the Malla period. How did cultural accretions shape architectural form?</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="qa-answer"><div class="answer-inner">
+      <p>Nepalese architecture offers a compelling case study in how cultural accretions — accumulated layers of knowledge, belief, and practice — shape built form across generations. The transition from the Lichchhavi to the Malla period demonstrates the principle that <strong>earlier cultural accretions form a backdrop for new creations</strong>.</p>
+
+      <p><strong>The Concept of Cultural Accretion</strong></p>
+      <p>Cultural context is defined as the set of <em>intellectual (non-material) and physical (material) accretions of the past that have the potential to condition our behavior and nature</em>. In architecture, these accretions are never simply replaced — they accumulate, layer upon layer, with each new generation building upon, modifying, and reinterpreting what came before. This is why architectural history is not a series of clean breaks but a continuous negotiation between inheritance and innovation.</p>
+
+      <p><strong>The Lichchhavi Period and the Gangatic Influence</strong></p>
+      <p>The beginnings of Nepalese architecture in the <strong>Lichchhavi period</strong> (ca. 4th–9th century CE) were profoundly shaped by cultural accretions from the <strong>Gangatic plains</strong> — the broader South Asian cultural sphere that transmitted Hindu and Buddhist religious traditions, cosmological frameworks, artistic conventions, and building practices northward into the Himalayan valleys.</p>
+      <p>Characteristic architectural forms of the Lichchhavi period include:</p>
+      <ul>
+        <li><strong>Avaran temples</strong>: Enclosure-type temple complexes, with the main shrine surrounded by subsidiary shrines in a concentric arrangement derived from the Vaastupurusha Mandala's spatial logic.</li>
+        <li><strong>Dhungedhara (pit conduit water spouts)</strong>: Stone water spouts emerging from carved faces, channeling water from natural springs — a synthesis of practical infrastructure and religious symbolism (water as divine gift).</li>
+        <li><strong>Hiti</strong>: Sunken water conduit systems — elaborately carved stone water tanks that were simultaneously engineering infrastructure, civic amenity, and sacred space.</li>
+      </ul>
+      <p>The <strong>Changu Narayan Temple</strong> (attributed to the Lichchhavi period) stands as one of the oldest surviving examples of this tradition — demonstrating the Lichchhavi capacity for sophisticated stone craftsmanship, courtyard planning, and sacred spatial organization.</p>
+
+      <p><strong>The Malla Period and the Maturation of Nepalese Architecture</strong></p>
+      <p>The <strong>Malla period</strong> (ca. 12th–18th century) saw the full flowering of what we now recognize as the distinctive Nepalese architectural tradition — the tiered pagoda temple, the carved wooden architecture of palace complexes, and the elaborately organized urban squares (Durbar Squares) of the three kingdoms: Kathmandu, Patan, and Bhaktapur.</p>
+      <p>The Malla period did not invent these forms but <em>inherited the cultural accretions of the Lichchhavi period and developed them further</em>:</p>
+      <ul>
+        <li>The Lichchhavi temple planning logic (Vaastupurusha Mandala) was refined and systematized into the canonical Nepalese pagoda form.</li>
+        <li>Woodcarving traditions, metalwork, and stone sculpture were elevated to extraordinary levels of sophistication.</li>
+        <li>Urban planning was organized around the relationship between the palace (center of royal and religious power), the temple square, the market, and the neighborhood — a hierarchical ordering of public space that reflected the harmonious, homogeneous social structure of the period.</li>
+      </ul>
+
+      <p><strong>Cultural Context — Religion and the Built Form</strong></p>
+      <p>The Malla period was characterized by a <strong>god-fearing society</strong> in which religious life penetrated every dimension of built form. The palace was not an imposing, isolated monument but a structure that harmonized in scale with the surrounding Newari houses (Pikhachhen) — reflecting a society where the king was revered but not alienated from the community. Chowks and streets hosted festivals and Jatras, making the entire urban fabric a stage for religious and cultural performance.</p>
+      <p>The tiered pagoda temple — with its Vasumahatala (ground), Srimahatala (middle), and Laghumahatala (heaven) levels — encoded the cosmic hierarchy of the Vaastushastra tradition in every built example. Cultural accretion here meant that the cosmological framework developed in the Lichchhavi period was not abandoned in the Malla period but deepened, elaborated, and made more architecturally sophisticated.</p>
+
+      <p><strong>Conclusion</strong></p>
+      <p>The trajectory from Lichchhavi to Malla illustrates the fundamental principle of cultural context in architecture: that every generation builds upon the accumulated knowledge and values of its predecessors, creating forms that are simultaneously rooted in tradition and responsive to contemporary conditions. Nepalese architecture is not a museum of frozen forms but a living tradition in which cultural accretions continue to shape built form — even as contemporary Nepal navigates the tensions between its rich architectural heritage and the pressures of modernity.</p>
+    </div></div>
+  </div>
+
+</main>
+
+<footer>Unit 3 · Social, Cultural & Religious Context of Architecture · Pulchowk Campus · Exam Revision</footer>
+
+<script>
+  function toggle(header) { header.parentElement.classList.toggle('open'); }
+  function filter(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.qa-card').forEach(card => {
+      card.classList.toggle('hidden', type !== 'all' && card.dataset.type !== type);
+    });
+    const s = document.getElementById('short-section'), l = document.getElementById('long-section');
+    if (type === 'long') { s.classList.add('hidden'); l.classList.remove('hidden'); }
+    else if (type === 'short') { l.classList.add('hidden'); s.classList.remove('hidden'); }
+    else { s.classList.remove('hidden'); l.classList.remove('hidden'); }
+  }
+</script>
+</body>
+</html>
